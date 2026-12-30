@@ -1,0 +1,241 @@
+% Based on the course LaTeX report template. Compile with XeLaTeX.
+\documentclass[12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs,tabularx,array,amsmath,xcolor,graphicx}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\ctexset{section={format={\heiti\bfseries\zihao{3}},name={,、},number=\chinese{section},aftername={},beforeskip=14pt plus 2pt,afterskip=7pt}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{2em}
+\renewcommand{\arraystretch}{1.16}
+\definecolor{ink}{HTML}{142D40}
+\definecolor{teal}{HTML}{007F7A}
+\definecolor{grayblue}{HTML}{577082}
+\definecolor{fog}{HTML}{EFF5F7}
+\definecolor{rust}{HTML}{A7492B}
+\newcommand{\TopicNumber}{5}
+\newcommand{\LeaderName}{待填写}
+\newcommand{\LeaderId}{待填写}
+\newcommand{\MemberName}{待填写}
+\newcommand{\MemberId}{待填写}
+\newcommand{\ForkRepo}{待填写公开链接}
+\newcommand{\CoreRepo}{待填写公开链接}
+\newcommand{\MaterialsRepo}{待填写公开链接}
+\newcommand{\PrLink}{无}
+\ifdefined\SubmissionInfo\input{\SubmissionInfo}\fi
+\newcommand{\topicname}{面向单机异构 CPU 的 HPCG SpMV 优化与 Roofline 分析}
+\newcommand{\pathfont}[1]{\texttt{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\smallheading}[1]{\par\vspace{5pt}\noindent\textbf{#1}\par}
+\newcommand{\figcaptiontext}[1]{\par\smallskip\noindent{\small #1}\par}
+\hypersetup{pdftitle={计算机组成与体系结构课程项目报告},pdfsubject={HPCG SpMV 与 Roofline}}
+\begin{document}
+\begin{center}
+  {\heiti\bfseries\fontsize{20pt}{30pt}\selectfont 《计算机组成与体系结构》课程项目报告}\\[8pt]
+  {\zihao{4} 题目编号与名称\quad \#\TopicNumber\quad\topicname}
+\end{center}
+\vspace{3pt}
+\noindent\textbf{队员信息}
+\begin{center}
+\begin{tabular}{|p{0.20\textwidth}|p{0.33\textwidth}|p{0.33\textwidth}|}
+\hline
+\textbf{角色} & \textbf{姓名} & \textbf{学号}\\\hline
+组长 & \LeaderName & \LeaderId\\\hline
+组员 1 & \MemberName & \MemberId\\\hline
+\end{tabular}
+\end{center}
+\noindent\textbf{仓库信息}
+\begin{center}
+\begin{tabularx}{0.94\textwidth}{|p{0.35\textwidth}|Y|}
+\hline
+上游原始仓库 & \url{https://github.com/hpcg-benchmark/hpcg}\\\hline
+上游 fork 仓库 & \ForkRepo\\\hline
+核心仓库（代码与提交历史） & \CoreRepo\\\hline
+资料仓库（文档与实验日志） & \MaterialsRepo\\\hline
+向上游 PR & \PrLink\\\hline
+\end{tabularx}
+\end{center}
+
+\section{背景与选题}
+稀疏矩阵向量乘法（SpMV）是 HPCG 共轭梯度求解器的核心操作之一。内核读取矩阵系数和列下标，再按下标访问向量。非连续读、缓存复用及线程间同步共同影响实际开销。实验选用课程第 8 讲第五类题目中的 SpMV/CSR，以 HPCG 3.1 官方代码为基线，观察布局变化如何传导到完整求解器。
+
+\smallheading{研究问题}
+固定机器、输入和线程布局后，紧凑行压缩（CSR）能将顶层 SpMV 提速多少？完整 CG 阶段能兑现多少收益？如果继续处理已定位的 MG 平滑器热点，保序的波前并行是否划算？
+
+\smallheading{范围与主要结果}
+基础版面向单机 WSL 2 的 CPU/OpenMP。紧凑 CSR 在正式电池批次将顶层 SpMV 时延从 2.935 降到 2.555 ms，提速 \(1.149\times\)，完整 CG 的归一化墙钟下降 1.24\%。两批最细层 SYMGS 波前实验均出现性能退化。进阶版的范围是第二台授权 CPU 机器复现，再条件性开展两节点 MPI 对照。
+
+\newpage
+\section{方法与系统结构}
+\smallheading{参考路径与数据流}
+HPCG 生成三维稀疏系统和各层粗网格。CG 调用顶层 \texttt{ComputeSPMV}、向量运算及多重网格（MG）预条件器。上游顶层 SpMV 通过行指针读取数值和列下标，按行使用 OpenMP。原 MG 路径继续使用参考稀疏布局。
+
+\begin{center}
+\begin{tikzpicture}[node distance=7mm and 11mm,
+  block/.style={draw=ink!55,rounded corners=2pt,fill=fog,minimum height=11mm,
+               text width=31mm,align=center,font=\small,inner sep=3pt},
+  accent/.style={block,draw=teal!85,fill=teal!10},
+  flow/.style={-{Latex[length=2.2mm]},semithick,ink}]
+ \node[block] (input) {三维网格\\与向量};
+ \node[block,right=of input] (gen) {参考行数组\\和 MG 层级};
+ \node[accent,right=of gen] (prep) {OptimizeProblem\\压缩为 CSR};
+ \node[block,below=of gen] (cg) {预条件共轭梯度\\更新状态};
+ \node[accent,right=of cg] (spmv) {顶层 SpMV\\按行并行};
+ \node[block,left=of cg] (mg) {MG 预条件\\参考粗层};
+ \node[block,below=of cg] (vv) {数值验证\\性能报告};
+ \draw[flow] (input)--(gen);
+ \draw[flow] (gen)--(prep);
+ \draw[flow] (gen)--(cg);
+ \draw[flow] (prep)--(spmv);
+ \draw[flow] (cg)--(mg);
+ \draw[flow] (cg)--(spmv);
+ \draw[flow] (cg)--(vv);
+\end{tikzpicture}
+\end{center}
+\figcaptiontext{图 1\quad 课程版本数据流。原布局保留供数值参考和预条件器使用。}
+
+\smallheading{紧凑 CSR}
+在 \texttt{OptimizeProblem} 中生成行偏移、列下标和值三个连续数组。顶层优化入口遍历对应行的连续区间，保留行内运算顺序和 OpenMP 行并行。参考路径沿用原矩阵。上游 \texttt{TestCG} 临时放大再恢复矩阵对角线，公共更新函数同步 CSR 副本。
+
+\smallheading{独立对照}
+等待策略实验仅切换 \texttt{OMP\_WAIT\_POLICY}。波前实验以紧凑 CSR 为对照，只改最细层 SYMGS 的两趟扫描。对每个本地非对角结构边建立从较小行号到较大行号的依赖，同波内并行，正向按波次顺序、反向逆序。粗层继续调用上游参考 MG。
+
+\smallheading{正确性}
+HPCG 对谱收敛、对称性、迭代次数和残差可重复性做四项验证。CSR 用不规则小矩阵覆盖对角线替换、恢复和重复打包。波前版在 \(64^3\) 的 262\,144 行上检查覆盖与全部 6\,596\,856 个非对角项的顺序，并测试零初值、非零初值在三种对角线状态下的结果。六组最大绝对误差均为 0，门槛为 \(10^{-12}\max(1,\|x_{\mathrm{ref}}\|_\infty)\)。
+
+\newpage
+\section{实验设置}
+\noindent\begin{tabularx}{\textwidth}{@{}p{2.7cm}Y@{}}
+\toprule
+项目 & 实测或固定条件\\
+\midrule
+CPU 与拓扑 & Intel Core Ultra 5 125H，Windows 宿主 14 物理核、18 逻辑线程（4 P 核、8 E 核、2 低功耗 E 核）。WSL 可见 18 个 vCPU。\\
+缓存与内存 & 宿主报告 L2 14 MiB、L3 18 MiB，物理内存 32 GiB，固件报告 7467 MT/s。WSL 可见约 15.43 GiB，缓存行 64 B。\\
+系统与加速器 & Windows 11 专业版构建 26300，Ubuntu 24.04.5 LTS WSL 2，内核 \path{6.6.87.2-microsoft-standard-WSL2}。宿主有 Intel Arc 核显，实验使用 CPU。\\
+构建 & GCC/G++ 13.3.0，GNU Make 4.3，使用上游 \texttt{GCC\_OMP}。关键 flags 为 \path{-DHPCG_NO_MPI -O3 -ffast-math}、\path{-ftree-vectorize -ftree-vectorizer-verbose=0} 及 \path{-fopenmp}。\\
+亲和与频率 & 单进程、4 个 OpenMP 线程，绑定 vCPU 0、2、4、6。设置 \texttt{OMP\_DYNAMIC=FALSE}、\texttt{OMP\_PROC\_BIND=CLOSE}。两版在同一批次用相同供电及宿主平衡方案，访客未提供可设定 CPU 频率的策略。\\
+输入 & 上游 27 点生成器，固定 \(64^3\) 网格、262\,144 方程、6\,859\,000 个非零元。生成器与程序同一提交、同一 BSD-3-Clause 许可。\\
+\bottomrule
+\end{tabularx}
+\smallheading{版本与数据许可}
+\begingroup\emergencystretch=2em
+HPCG 3.1 官方基线提交为 \nolinkurl{114602d458d1034faa52b71e4c15aba9b3a17698}。紧凑 CSR 源码为 \nolinkurl{ed3fd01206a35e68e4eb722d9c62a6f5659acaa9}，提交分支含测试与脚本至 \texttt{4129581}。波前源码为 \texttt{1bacbe7}，验证工具为 \texttt{da56e10}。STREAM 使用原样 5.10 C 代码，许可见其文件头 \cite{stream}。
+\par\endgroup
+
+\smallheading{测量口径}
+初始基线预热一次后测五次。成对对照均两版各预热一次，各测六次并交替先后顺序，\texttt{--rt=5} 是 HPCG 计时阶段目标。不同批次的供电状态单独记录。等待策略对照、CSR 主实验均为电池供电，逐层 SYMGS 与波前对照为接电。HPCG 自动选择 CG set 数，CG/MG 墙钟按每 50 次实际迭代归一化，并附原始时间。SpMV 调用数为实际 CG 迭代数加 CG set 数。吞吐按每非零元两次浮点运算计算，加速比取对照时延中位数除以实验版中位数。范围报告最小值到最大值。
+
+\newpage
+\section{结果与分析}
+\smallheading{参考基线与等待策略}
+上游参考版五次测量的 SpMV 时延中位数 2.897 ms/次，范围 2.735--3.000 ms/次。吞吐中位数 4.735 GFLOP/s，范围 4.572--5.016 GFLOP/s。CG 内部计时的 MG 与顶层 SpMV 占比分别为 89.51\% 与 8.69\%。
+
+{\small
+\noindent\begin{tabularx}{\textwidth}{@{}Yrr@{}}
+\toprule
+等待策略（各 6 次） & ACTIVE & PASSIVE\\
+\midrule
+CG 归一化墙钟（s/50 次迭代） & 1.795 & 1.694\\
+顶层 SpMV 时延（ms/次） & 2.975 & 3.047\\
+顶层 SpMV 吞吐（GFLOP/s） & 4.614 & 4.503\\
+进程及线程累计 CPU 时间（CPU$\cdot$s） & 39.518 & 14.341\\
+已定位忙等指令的 CPU 时钟采样权重 & 55.145\% & 0\%\\
+\bottomrule
+\end{tabularx}
+}
+
+\smallheading{紧凑 CSR}
+{\small
+\noindent\begin{tabularx}{\textwidth}{@{}Yrr@{}}
+\toprule
+ACTIVE，电池批次（各 6 次） & 参考版 & 紧凑 CSR\\
+\midrule
+SpMV 时延（ms/次） & 2.935（2.748--3.009） & 2.555（2.514--2.620）\\
+SpMV 吞吐（GFLOP/s） & 4.675（4.559--4.991） & 5.369（5.236--5.456）\\
+CG 原始墙钟（s） & 5.287 & 5.260\\
+CG 归一化墙钟（s/50 次迭代） & 1.762 & 1.740\\
+布局转换（ms） & 0.000209 & 65.874\\
+额外常驻内存（MiB） & 0 & 79.50\\
+\bottomrule
+\end{tabularx}
+}
+
+\InputIfFileExists{reproduction-results.tex}{}{}
+
+\smallheading{最细层 SYMGS 与波前退化}
+CSR 基线上，\(64^3,32^3,16^3,8^3\) 四层 SYMGS 的单次中位数依次为 10.015、1.034、0.109、0.0161 ms。最细层占全部 SYMGS 的 89.70\%，占 CG 墙钟 72.44\%。
+
+{\small
+\noindent\begin{tabularx}{\textwidth}{@{}Yrrr@{}}
+\toprule
+波前复跑，接电（各 6 次） & 当前 CSR & 波前 & 加速比\\
+\midrule
+最细层 SYMGS（ms/次） & 11.605 & 15.569 & 0.745$\times$\\
+MG（s/50 次 CG 迭代） & 1.323 & 1.523 & 0.869$\times$\\
+CG（s/50 次迭代） & 1.450 & 1.647 & 0.880$\times$\\
+波前准备（ms） & 0 & 11.075 & --\\
+\bottomrule
+\end{tabularx}
+}
+\newpage
+\smallheading{结果图}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.94\linewidth,height=5.4cm,
+  ymin=2.35,ymax=3.18,xmin=0.8,xmax=6.2,xtick={1,2,3,4,5,6},
+  ylabel={SpMV 时延（ms/次）},xlabel={配对轮次},grid=major,
+  legend style={at={(0.5,1.02)},anchor=south,legend columns=2,draw=none},
+  tick label style={font=\small},label style={font=\small}]
+\addplot[color=grayblue,mark=square*,thick] coordinates {(1,3.005150)(2,2.918288)(3,2.836856)(4,3.008817)(5,2.951170)(6,2.748307)};
+\addplot[color=teal,mark=*,thick] coordinates {(1,2.619830)(2,2.551588)(3,2.558137)(4,2.575484)(5,2.514373)(6,2.538304)};
+\legend{上游参考,紧凑 CSR}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\figcaptiontext{图 2\quad 紧凑 CSR 的 6 对顶层 SpMV 时延。各点由归档逐次数据生成。}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.94\linewidth,height=5.2cm,xmin=0.08,xmax=0.18,
+ ymin=3.8,ymax=10.3,xlabel={操作强度模型（FLOP/B）},ylabel={吞吐（GFLOP/s）},
+ grid=major,tick label style={font=\small},label style={font=\small}]
+\addplot[domain=0.08:0.18,samples=2,color=teal,thick] {57.6681*x};
+\addplot+[color=grayblue,mark=none,dashed] coordinates {(0.0985,4.674515)(0.1586,4.674515)};
+\addplot+[color=rust,mark=none,dashed] coordinates {(0.0985,5.36938)(0.1586,5.36938)};
+\node[anchor=west,font=\footnotesize,text=teal] at (axis cs:0.12,7.9) {STREAM 斜线};
+\node[anchor=west,font=\footnotesize,text=grayblue] at (axis cs:0.099,4.35) {参考版 4.675};
+\node[anchor=west,font=\footnotesize,text=rust] at (axis cs:0.11,5.65) {CSR 5.369};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\figcaptiontext{图 3\quad 两种向量复用假设下的强度区间。水平线标示实测吞吐，斜线采用 STREAM Triad 中位数。}
+
+\smallheading{带宽与 CPI}
+在相同绑核和电源模式下，STREAM Triad 五次中位数 57.67 GB/s，范围 50.10--64.54 GB/s。按每个非零元 2 FLOP，若 \(x\) 的 DRAM 读按向量长度计，字节模型是 \(12\,nnz+16N\)。若每个非零元都计一次 \(x\) 读取，模型是 \(20\,nnz+8N\)。两种强度约为 0.159 和 0.0985 FLOP/B，对应约 9.15 和 5.68 GFLOP/s 的流式带宽参照 \cite{roofline}。模型省略行元数据、写分配和缓存线放大。两种强度是估算，实际 DRAM 流量没有可用 PMU 读数。实测 WSL 支持软件时钟和缺页事件，cycles 与 instructions 未取得，本实验的 CPI 不可测。
+
+\newpage
+\smallheading{从内核到求解器}
+CSR 的逐对 SpMV 加速比范围为 \(1.083\times\)--\(1.174\times\)，6 对均同方向。相同的非零元访问变为连续系数和列号流，减少指针间接访问。CG 墙钟下降约 1.24\%，与 \(8.69\%\times12.94\%\approx1.12\%\) 的 Amdahl 量级一致。转换耗时约 65.87 ms，按一次调用节省 0.380 ms 估算，约需 174 次顶层调用摊销。完整 HPCG 评分从 2.666 增至 2.689 GFLOP/s。
+
+基线采样加上反汇编将 \texttt{libgomp} 的高频采样位置定位为忙等指令。PASSIVE 的 7\,510 个采样未命中该指令，累计 CPU 时间下降 63.71\%，归一化 CG 墙钟下降 5.67\%。其顶层 SpMV 时延上升 2.41\%。后续布局对照统一固定 ACTIVE。
+
+\smallheading{波前结果}
+波前版在 64³ 实例生成 442 个波次，两趟扫描共有 884 个工作共享同步点。首批归一化 CG 加速比 0.899，复跑为 0.880，12 个原生配对均退化。复跑中最细层 SYMGS 的增量约 0.396 s/50 次迭代，与观测系列的 MG 增量约 0.381 s/50 次相近。同步开销和按波次调度的访存局部性是候选机制，当前数据可定位到最细层。波前准备中位数 11.075 ms，新增常驻约 1.00 MiB。
+
+\section{结论}
+单机基础版完成官方基线、结构优化、数值对照和配对复现。推荐紧凑 CSR 作为性能版本，接受顶层内核收益受 MG 占比与转换成本限制。最细层波前通过全部数值验证，但在本机实测下降，保留独立分支、两次运行和逐层证据。后续可在相同设置下测线程缩放及波次同步成本，评估更粗的调度粒度。进阶版暂缺第二台已授权 CPU 机器，跨机器复现与两节点 MPI 扩展未开展。
+
+\section{AI 使用说明}
+Codex 辅助查阅上游资料、编写实验和优化代码、执行测量，以及整理报告和 PPT。通过上游验证、逐元素对照、原始日志回验和重汇总检查产出。生成提交标注 Codex，组员按实际工作和提交归属填写。
+
+\vspace{-4pt}
+\renewcommand{\refname}{\small 参考资料}
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{roofline} Williams, Waterman, Patterson. Roofline performance model. \url{https://escholarship.org/uc/item/5tz795vq}
+\bibitem{stream} John D. McCalpin. STREAM 5.10 源码与测法. \url{https://www.cs.virginia.edu/stream/ref.html}
+\bibitem{hpcg} HPCG. 基线源代码与安装文档. \url{https://github.com/hpcg-benchmark/hpcg}
+\end{thebibliography}
+\end{document}
