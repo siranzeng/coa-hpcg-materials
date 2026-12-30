@@ -1,0 +1,224 @@
+=== Ubuntu-24.04 WSL 2 guest ===
+
+$ date -Is
+2026-12-30T13:40:49+08:00
+
+$ uname -a
+Linux localhost 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+
+$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+$ lscpu
+Architecture:                         x86_64
+CPU op-mode(s):                       32-bit, 64-bit
+Address sizes:                        46 bits physical, 48 bits virtual
+Byte Order:                           Little Endian
+CPU(s):                               18
+On-line CPU(s) list:                  0-17
+Vendor ID:                            GenuineIntel
+Model name:                           Intel(R) Core(TM) Ultra 5 125H
+CPU family:                           6
+Model:                                170
+Thread(s) per core:                   2
+Core(s) per socket:                   9
+Socket(s):                            1
+Stepping:                             4
+BogoMIPS:                             5990.40
+Flags:                                fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni vnmi umip waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize flush_l1d arch_capabilities
+Virtualization:                       VT-x
+Hypervisor vendor:                    Microsoft
+Virtualization type:                  full
+L1d cache:                            432 KiB (9 instances)
+L1i cache:                            576 KiB (9 instances)
+L2 cache:                             18 MiB (9 instances)
+L3 cache:                             18 MiB (1 instance)
+NUMA node(s):                         1
+NUMA node0 CPU(s):                    0-17
+Vulnerability Gather data sampling:   Not affected
+Vulnerability Itlb multihit:          Not affected
+Vulnerability L1tf:                   Not affected
+Vulnerability Mds:                    Not affected
+Vulnerability Meltdown:               Not affected
+Vulnerability Mmio stale data:        Not affected
+Vulnerability Reg file data sampling: Not affected
+Vulnerability Retbleed:               Mitigation; Enhanced IBRS
+Vulnerability Spec rstack overflow:   Not affected
+Vulnerability Spec store bypass:      Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:             Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:             Mitigation; Enhanced / Automatic IBRS; IBPB conditional; RSB filling; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+Vulnerability Srbds:                  Not affected
+Vulnerability Tsx async abort:        Not affected
+
+$ lscpu -C
+NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL  SETS PHY-LINE COHERENCY-SIZE
+L1d       48K     432K   12 Data            1    64        1             64
+L1i       64K     576K   16 Instruction     1    64        1             64
+L2         2M      18M   16 Unified         2  2048        1             64
+L3        18M      18M   12 Unified         3 24576        1             64
+
+$ lscpu -e=CPU,CORE,SOCKET,NODE
+CPU CORE SOCKET NODE
+  0    0      0    0
+  1    0      0    0
+  2    1      0    0
+  3    1      0    0
+  4    2      0    0
+  5    2      0    0
+  6    3      0    0
+  7    3      0    0
+  8    4      0    0
+  9    4      0    0
+ 10    5      0    0
+ 11    5      0    0
+ 12    6      0    0
+ 13    6      0    0
+ 14    7      0    0
+ 15    7      0    0
+ 16    8      0    0
+ 17    8      0    0
+
+$ nproc
+18
+
+$ taskset -pc 415
+pid 415's current affinity list: 0-17
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       668Mi        14Gi       4.1Mi       509Mi        14Gi
+Swap:          4.0Gi          0B       4.0Gi
+
+$ head -n 3 /proc/meminfo
+MemTotal:       16174768 kB
+MemFree:        15187888 kB
+MemAvailable:   15490008 kB
+
+$ df -h '/home/zengsitian/COA/期末项目'
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  5.8G  950G   1% /
+
+$ cat /proc/sys/kernel/perf_event_paranoid
+2
+
+$ ls -ld /sys/devices/system/cpu/cpu0/cpufreq
+ls: cannot access '/sys/devices/system/cpu/cpu0/cpufreq': No such file or directory
+[exit 2]
+
+$ find /sys/devices/system/cpu/cpufreq -maxdepth 1 -name 'policy*'
+
+$ ls -l /dev/dxg /usr/lib/wsl/lib/nvidia-smi
+ls: cannot access '/usr/lib/wsl/lib/nvidia-smi': No such file or directory
+crw-rw-rw- 1 root root 10, 125 Dec 30 13:40 /dev/dxg
+[exit 2]
+
+$ perf stat -e cycles,instructions -- true
+WARNING: perf not found for kernel 6.6.87.2-microsoft
+
+  You may need to install the following packages for this specific kernel:
+    linux-tools-6.6.87.2-microsoft-standard-WSL2
+    linux-cloud-tools-6.6.87.2-microsoft-standard-WSL2
+
+  You may also want to install one of the following packages to keep up to date:
+    linux-tools-standard-WSL2
+    linux-cloud-tools-standard-WSL2
+[exit 2]
+
+$ gcc --version
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+$ g++ --version
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+$ clang --version
+command not found
+
+$ clang++ --version
+command not found
+
+$ gfortran --version
+command not found
+
+$ cmake --version
+command not found
+
+$ make --version
+GNU Make 4.3
+Built for x86_64-pc-linux-gnu
+Copyright (C) 1988-2020 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+$ ninja --version
+command not found
+
+$ git --version
+git version 2.43.0
+
+$ python3 --version
+Python 3.12.3
+
+$ mpicc --version
+command not found
+
+$ nvcc --version
+command not found
+
+$ nvidia-smi --version
+command not found
+
+
+=== Windows host ===
+2026-12-30T13:40:44.2913417+08:00
+
+Name                      : Intel(R) Core(TM) Ultra 5 125H
+NumberOfCores             : 14
+NumberOfLogicalProcessors : 18
+L2CacheSize               : 14336
+L3CacheSize               : 18432
+
+
+Caption                : Microsoft Windows 11 专业版
+Version                : 10.0.26300
+BuildNumber            : 26300
+OSArchitecture         : 64 位
+TotalVisibleMemorySize : 33150328
+
+
+  Capacity ConfiguredClockSpeed SMBIOSMemoryType
+  -------- -------------------- ----------------
+4294967296                 7467               35
+4294967296                 7467               35
+4294967296                 7467               35
+4294967296                 7467               35
+4294967296                 7467               35
+4294967296                 7467               35
+4294967296                 7467               35
+4294967296                 7467               35
+
+
+Name          : Intel(R) Arc(TM) Graphics
+DriverVersion : 32.0.101.5763
+
+电源方案 GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (平衡)
