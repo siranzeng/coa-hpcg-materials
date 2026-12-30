@@ -1,0 +1,213 @@
+{
+  "stat": {
+    "ACTIVE": {
+      "cg_total_s": {
+        "median": 5.46433,
+        "min": 5.13605,
+        "max": 6.42862
+      },
+      "cg_s_per_50_iterations": {
+        "median": 1.7954949999999998,
+        "min": 1.607155,
+        "max": 1.9178466666666667
+      },
+      "cg_sets": {
+        "median": 3.0,
+        "min": 3,
+        "max": 4
+      },
+      "spmv_ms_per_call": {
+        "median": 2.97493137254902,
+        "min": 2.8046862745098036,
+        "max": 3.1369934640522876
+      },
+      "spmv_gflops": {
+        "median": 4.613754999999999,
+        "min": 4.37297,
+        "max": 4.8911
+      },
+      "hpcg_gflops": {
+        "median": 2.6150700000000002,
+        "min": 2.44829,
+        "max": 2.91807
+      },
+      "task_cpu_s": {
+        "median": 39.51822,
+        "min": 38.40378,
+        "max": 41.94116
+      },
+      "cpus_utilized": {
+        "median": 3.9965,
+        "min": 3.964,
+        "max": 4.011
+      }
+    },
+    "PASSIVE": {
+      "cg_total_s": {
+        "median": 6.030010000000001,
+        "min": 5.00992,
+        "max": 6.8413
+      },
+      "cg_s_per_50_iterations": {
+        "median": 1.6937787499999999,
+        "min": 1.6699733333333333,
+        "max": 1.7894733333333337
+      },
+      "cg_sets": {
+        "median": 3.5,
+        "min": 3,
+        "max": 4
+      },
+      "spmv_ms_per_call": {
+        "median": 3.046704248366013,
+        "min": 2.910516339869281,
+        "max": 3.1941960784313723
+      },
+      "spmv_gflops": {
+        "median": 4.502725,
+        "min": 4.29466,
+        "max": 4.71325
+      },
+      "hpcg_gflops": {
+        "median": 2.78199,
+        "min": 2.63286,
+        "max": 2.81795
+      },
+      "task_cpu_s": {
+        "median": 14.340609999999998,
+        "min": 13.16929,
+        "max": 15.352709999999998
+      },
+      "cpus_utilized": {
+        "median": 1.405,
+        "min": 1.371,
+        "max": 1.417
+      }
+    },
+    "paired_passive_minus_active": {
+      "cg_total_s": {
+        "median": 0.3791000000000002,
+        "passive_lower": 3,
+        "passive_higher": 3
+      },
+      "cg_s_per_50_iterations": {
+        "median": -0.0869399999999999,
+        "passive_lower": 5,
+        "passive_higher": 1
+      },
+      "cg_sets": {
+        "median": 0.5,
+        "passive_lower": 1,
+        "passive_higher": 3
+      },
+      "spmv_ms_per_call": {
+        "median": 0.03137254901960773,
+        "passive_lower": 2,
+        "passive_higher": 4
+      },
+      "spmv_gflops": {
+        "median": -0.04365499999999933,
+        "passive_lower": 4,
+        "passive_higher": 2
+      },
+      "hpcg_gflops": {
+        "median": 0.14543499999999998,
+        "passive_lower": 1,
+        "passive_higher": 5
+      },
+      "task_cpu_s": {
+        "median": -25.888695,
+        "passive_lower": 6,
+        "passive_higher": 0
+      },
+      "cpus_utilized": {
+        "median": -2.5934999999999997,
+        "passive_lower": 6,
+        "passive_higher": 0
+      }
+    }
+  },
+  "sample": {
+    "ACTIVE": {
+      "samples": {
+        "median": 4136.5,
+        "min": 3626,
+        "max": 4202
+      },
+      "spin_loop_hits": {
+        "median": 2281.0,
+        "min": 1978,
+        "max": 2344
+      },
+      "spin_loop_pct": {
+        "median": 55.144999999999996,
+        "min": 54.55,
+        "max": 55.87
+      },
+      "libgomp_pct": {
+        "median": 63.734999999999985,
+        "min": 62.50000000000001,
+        "max": 64.47999999999998
+      },
+      "effective_gomp_spincount": {
+        "median": 30000000000.0,
+        "min": 30000000000,
+        "max": 30000000000
+      }
+    },
+    "PASSIVE": {
+      "samples": {
+        "median": 1245.0,
+        "min": 1209,
+        "max": 1310
+      },
+      "spin_loop_hits": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "spin_loop_pct": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "libgomp_pct": {
+        "median": 0.675,
+        "min": 0.48000000000000004,
+        "max": 0.8799999999999999
+      },
+      "effective_gomp_spincount": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "paired_passive_minus_active": {
+      "samples": {
+        "median": -2908.0,
+        "passive_lower": 6,
+        "passive_higher": 0
+      },
+      "spin_loop_hits": {
+        "median": -2281.0,
+        "passive_lower": 6,
+        "passive_higher": 0
+      },
+      "spin_loop_pct": {
+        "median": -55.144999999999996,
+        "passive_lower": 6,
+        "passive_higher": 0
+      },
+      "libgomp_pct": {
+        "median": -63.04999999999998,
+        "passive_lower": 6,
+        "passive_higher": 0
+      },
+      "effective_gomp_spincount": {
+        "median": -30000000000.0,
+        "passive_lower": 6,
+        "passive_higher": 0
+      }
+    }
+  }
+}

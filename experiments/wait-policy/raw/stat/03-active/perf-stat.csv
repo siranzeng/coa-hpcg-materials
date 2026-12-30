@@ -1,0 +1,9 @@
+# started on Wed Dec 30 14:07:26 2026
+
+38824.09,msec,task-clock:u,38824086172,100.00,3.964,CPUs utilized
+38823.95,msec,cpu-clock:u,38824086172,100.00,3.964,CPUs utilized
+0,,context-switches:u,38824086172,100.00,0.000,/sec
+0,,cpu-migrations:u,38824086172,100.00,0.000,/sec
+57498,,page-faults:u,38824086172,100.00,1.481,K/sec
+57498,,minor-faults:u,38824086172,100.00,1.481,K/sec
+0,,major-faults:u,38824086172,100.00,0.000,/sec
