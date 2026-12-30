@@ -1,0 +1,728 @@
+$ /usr/lib/linux-tools/6.8.0-149-generic/perf report --stdio --no-children -i perf.data --sort dso,symbol --percent-limit 0
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 3K of event 'cpu-clock:u'
+# Event count (approx.): 38282827900
+#
+# Overhead  Shared Object        Symbol                                                                                                                     IPC   [IPC Coverage]
+# ........  ...................  .........................................................................................................................  ....................
+#
+    55.41%  libgomp.so.1.0.0     [.] 0x00000000000256c2                                                                                                     -      -            
+            |
+            ---0x7ea58cc486c2
+               0x7ea58cc45778
+               0x7ea58c49cb83
+               0x7ea58c529ecb
+
+    18.55%  xhpcg                [.] ComputeSYMGS_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)                                     -      -            
+            |
+            ---ComputeSYMGS_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)
+               ComputeMG_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)
+               |          
+               |--12.85%--CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+               |          |          
+               |          |--12.74%--main
+               |          |          0x7ea58c42a1c9
+               |          |          __libc_start_main
+               |          |          _start
+               |          |          
+               |           --0.11%--TestCG(SparseMatrix_STRUCT&, CGData_STRUCT&, Vector_STRUCT&, Vector_STRUCT&, TestCGData_STRUCT&)
+               |                     main
+               |                     0x7ea58c42a1c9
+               |                     __libc_start_main
+               |                     _start
+               |          
+               |--3.06%--CG_ref(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+               |          main
+               |          0x7ea58c42a1c9
+               |          __libc_start_main
+               |          _start
+               |          
+               |--1.98%--ComputeMG_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)
+               |          |          
+               |          |--1.29%--CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+               |          |          |          
+               |          |          |--1.27%--main
+               |          |          |          0x7ea58c42a1c9
+               |          |          |          __libc_start_main
+               |          |          |          _start
+               |          |          |          
+               |          |           --0.03%--TestCG(SparseMatrix_STRUCT&, CGData_STRUCT&, Vector_STRUCT&, Vector_STRUCT&, TestCGData_STRUCT&)
+               |          |                     main
+               |          |                     0x7ea58c42a1c9
+               |          |                     __libc_start_main
+               |          |                     _start
+               |          |          
+               |          |--0.32%--CG_ref(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+               |          |          main
+               |          |          0x7ea58c42a1c9
+               |          |          __libc_start_main
+               |          |          _start
+               |          |          
+               |          |--0.29%--ComputeMG_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)
+               |          |          |          
+               |          |          |--0.26%--CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+               |          |          |          main
+               |          |          |          0x7ea58c42a1c9
+               |          |          |          __libc_start_main
+               |          |          |          _start
+               |          |          |          
+               |          |           --0.03%--CG_ref(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+               |          |                     main
+               |          |                     0x7ea58c42a1c9
+               |          |                     __libc_start_main
+               |          |                     _start
+               |          |          
+               |           --0.08%--main
+               |                     0x7ea58c42a1c9
+               |                     __libc_start_main
+               |                     _start
+               |          
+               |--0.53%--main
+               |          0x7ea58c42a1c9
+               |          __libc_start_main
+               |          _start
+               |          
+                --0.13%--TestSymmetry(SparseMatrix_STRUCT&, Vector_STRUCT&, Vector_STRUCT&, TestSymmetryData_STRUCT&)
+                          main
+                          0x7ea58c42a1c9
+                          __libc_start_main
+                          _start
+
+    14.25%  xhpcg                [.] ComputeSPMV_ref(SparseMatrix_STRUCT const&, Vector_STRUCT&, Vector_STRUCT&) [clone ._omp_fn.0]                         -      -            
+            |
+            ---ComputeSPMV_ref(SparseMatrix_STRUCT const&, Vector_STRUCT&, Vector_STRUCT&) [clone ._omp_fn.0]
+               |          
+               |--10.61%--0x7ea58cc4579e
+               |          0x7ea58c49cb83
+               |          0x7ea58c529ecb
+               |          
+                --3.64%--GOMP_parallel
+                          ComputeSPMV_ref(SparseMatrix_STRUCT const&, Vector_STRUCT&, Vector_STRUCT&)
+                          |          
+                          |--1.74%--ComputeMG_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)
+                          |          |          
+                          |          |--1.42%--CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |          |          |          
+                          |          |          |--1.40%--main
+                          |          |          |          0x7ea58c42a1c9
+                          |          |          |          __libc_start_main
+                          |          |          |          _start
+                          |          |          |          
+                          |          |           --0.03%--TestCG(SparseMatrix_STRUCT&, CGData_STRUCT&, Vector_STRUCT&, Vector_STRUCT&, TestCGData_STRUCT&)
+                          |          |                     main
+                          |          |                     0x7ea58c42a1c9
+                          |          |                     __libc_start_main
+                          |          |                     _start
+                          |          |          
+                          |          |--0.16%--CG_ref(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |          |          main
+                          |          |          0x7ea58c42a1c9
+                          |          |          __libc_start_main
+                          |          |          _start
+                          |          |          
+                          |          |--0.11%--ComputeMG_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)
+                          |          |          |          
+                          |          |          |--0.08%--CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |          |          |          main
+                          |          |          |          0x7ea58c42a1c9
+                          |          |          |          __libc_start_main
+                          |          |          |          _start
+                          |          |          |          
+                          |          |           --0.03%--ComputeMG_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)
+                          |          |                     CG_ref(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |          |                     main
+                          |          |                     0x7ea58c42a1c9
+                          |          |                     __libc_start_main
+                          |          |                     _start
+                          |          |          
+                          |           --0.05%--main
+                          |                     0x7ea58c42a1c9
+                          |                     __libc_start_main
+                          |                     _start
+                          |          
+                          |--1.35%--CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |          |          
+                          |          |--1.16%--main
+                          |          |          0x7ea58c42a1c9
+                          |          |          __libc_start_main
+                          |          |          _start
+                          |          |          
+                          |           --0.18%--TestCG(SparseMatrix_STRUCT&, CGData_STRUCT&, Vector_STRUCT&, Vector_STRUCT&, TestCGData_STRUCT&)
+                          |                     main
+                          |                     0x7ea58c42a1c9
+                          |                     __libc_start_main
+                          |                     _start
+                          |          
+                          |--0.50%--CG_ref(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |          main
+                          |          0x7ea58c42a1c9
+                          |          __libc_start_main
+                          |          _start
+                          |          
+                           --0.05%--TestSymmetry(SparseMatrix_STRUCT&, Vector_STRUCT&, Vector_STRUCT&, TestSymmetryData_STRUCT&)
+                                     main
+                                     0x7ea58c42a1c9
+                                     __libc_start_main
+                                     _start
+
+     3.67%  libgomp.so.1.0.0     [.] 0x00000000000258a2                                                                                                     -      -            
+            |
+            ---0x7ea58cc488a2
+               |          
+               |--2.35%--0x7ea58cc457ab
+               |          0x7ea58c49cb83
+               |          0x7ea58c529ecb
+               |          
+                --1.32%--0x7ea58cc471d0
+                          |          
+                          |--1.06%--ComputeSPMV_ref(SparseMatrix_STRUCT const&, Vector_STRUCT&, Vector_STRUCT&)
+                          |          |          
+                          |          |--0.53%--ComputeMG_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)
+                          |          |          |          
+                          |          |          |--0.32%--CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |          |          |          main
+                          |          |          |          0x7ea58c42a1c9
+                          |          |          |          __libc_start_main
+                          |          |          |          _start
+                          |          |          |          
+                          |          |          |--0.11%--ComputeMG_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)
+                          |          |          |          |          
+                          |          |          |          |--0.08%--CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |          |          |          |          main
+                          |          |          |          |          0x7ea58c42a1c9
+                          |          |          |          |          __libc_start_main
+                          |          |          |          |          _start
+                          |          |          |          |          
+                          |          |          |           --0.03%--ComputeMG_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)
+                          |          |          |                     CG_ref(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |          |          |                     main
+                          |          |          |                     0x7ea58c42a1c9
+                          |          |          |                     __libc_start_main
+                          |          |          |                     _start
+                          |          |          |          
+                          |          |          |--0.05%--CG_ref(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |          |          |          main
+                          |          |          |          0x7ea58c42a1c9
+                          |          |          |          __libc_start_main
+                          |          |          |          _start
+                          |          |          |          
+                          |          |           --0.05%--main
+                          |          |                     0x7ea58c42a1c9
+                          |          |                     __libc_start_main
+                          |          |                     _start
+                          |          |          
+                          |          |--0.34%--CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |          |          main
+                          |          |          0x7ea58c42a1c9
+                          |          |          __libc_start_main
+                          |          |          _start
+                          |          |          
+                          |          |--0.16%--CG_ref(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |          |          main
+                          |          |          0x7ea58c42a1c9
+                          |          |          __libc_start_main
+                          |          |          _start
+                          |          |          
+                          |           --0.03%--main
+                          |                     0x7ea58c42a1c9
+                          |                     __libc_start_main
+                          |                     _start
+                          |          
+                          |--0.11%--ComputeWAXPBY_ref(int, double, Vector_STRUCT const&, double, Vector_STRUCT const&, Vector_STRUCT&)
+                          |          |          
+                          |          |--0.08%--CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |          |          main
+                          |          |          0x7ea58c42a1c9
+                          |          |          __libc_start_main
+                          |          |          _start
+                          |          |          
+                          |           --0.03%--CG_ref(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |                     main
+                          |                     0x7ea58c42a1c9
+                          |                     __libc_start_main
+                          |                     _start
+                          |          
+                          |--0.08%--ComputeDotProduct_ref(int, Vector_STRUCT const&, Vector_STRUCT const&, double&, double&)
+                          |          CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |          main
+                          |          0x7ea58c42a1c9
+                          |          __libc_start_main
+                          |          _start
+                          |          
+                          |--0.03%--ComputeRestriction_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&)
+                          |          ComputeMG_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)
+                          |          CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |          main
+                          |          0x7ea58c42a1c9
+                          |          __libc_start_main
+                          |          _start
+                          |          
+                          |--0.03%--ComputeProlongation_ref(SparseMatrix_STRUCT const&, Vector_STRUCT&)
+                          |          ComputeMG_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)
+                          |          CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |          main
+                          |          0x7ea58c42a1c9
+                          |          __libc_start_main
+                          |          _start
+                          |          
+                           --0.03%--GenerateProblem_ref(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*)
+                                     main
+                                     0x7ea58c42a1c9
+                                     __libc_start_main
+                                     _start
+
+     2.03%  libgomp.so.1.0.0     [.] 0x00000000000256c6                                                                                                     -      -            
+            |
+            ---0x7ea58cc486c6
+               0x7ea58cc45778
+               0x7ea58c49cb83
+               0x7ea58c529ecb
+
+     1.03%  libgomp.so.1.0.0     [.] 0x00000000000256cd                                                                                                     -      -            
+            |
+            ---0x7ea58cc486cd
+               0x7ea58cc45778
+               0x7ea58c49cb83
+               0x7ea58c529ecb
+
+     0.66%  xhpcg                [.] ComputeWAXPBY_ref(int, double, Vector_STRUCT const&, double, Vector_STRUCT const&, Vector_STRUCT&) [clone ._omp_fn.0]  -      -            
+            |
+            ---ComputeWAXPBY_ref(int, double, Vector_STRUCT const&, double, Vector_STRUCT const&, Vector_STRUCT&) [clone ._omp_fn.0]
+               |          
+               |--0.47%--0x7ea58cc4579e
+               |          0x7ea58c49cb83
+               |          0x7ea58c529ecb
+               |          
+                --0.18%--GOMP_parallel
+                          ComputeWAXPBY_ref(int, double, Vector_STRUCT const&, double, Vector_STRUCT const&, Vector_STRUCT&)
+                          CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          main
+                          0x7ea58c42a1c9
+                          __libc_start_main
+                          _start
+
+     0.58%  libgomp.so.1.0.0     [.] 0x00000000000256cb                                                                                                     -      -            
+            |
+            ---0x7ea58cc486cb
+               0x7ea58cc45778
+               0x7ea58c49cb83
+               0x7ea58c529ecb
+
+     0.55%  libgomp.so.1.0.0     [.] 0x0000000000024f4d                                                                                                     -      -            
+            |
+            ---0x7ea58cc47f4d
+               |          
+               |--0.37%--GenerateProblem_ref(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*) [clone ._omp_fn.1]
+               |          |          
+               |          |--0.32%--0x7ea58cc4579e
+               |          |          0x7ea58c49cb83
+               |          |          0x7ea58c529ecb
+               |          |          
+               |           --0.05%--GOMP_parallel
+               |                     GenerateProblem_ref(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*)
+               |                     main
+               |                     0x7ea58c42a1c9
+               |                     __libc_start_main
+               |                     _start
+               |          
+                --0.18%--CheckProblem(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*) [clone ._omp_fn.0]
+                          |          
+                          |--0.16%--0x7ea58cc4579e
+                          |          0x7ea58c49cb83
+                          |          0x7ea58c529ecb
+                          |          
+                           --0.03%--GOMP_parallel
+                                     CheckProblem(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*)
+                                     main
+                                     0x7ea58c42a1c9
+                                     __libc_start_main
+                                     _start
+
+     0.50%  xhpcg                [.] ComputeDotProduct_ref(int, Vector_STRUCT const&, Vector_STRUCT const&, double&, double&) [clone ._omp_fn.1]            -      -            
+            |
+            ---ComputeDotProduct_ref(int, Vector_STRUCT const&, Vector_STRUCT const&, double&, double&) [clone ._omp_fn.1]
+               |          
+               |--0.45%--0x7ea58cc4579e
+               |          0x7ea58c49cb83
+               |          0x7ea58c529ecb
+               |          
+                --0.05%--GOMP_parallel
+                          ComputeDotProduct_ref(int, Vector_STRUCT const&, Vector_STRUCT const&, double&, double&)
+                          CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          main
+                          0x7ea58c42a1c9
+                          __libc_start_main
+                          _start
+
+     0.47%  libgomp.so.1.0.0     [.] 0x00000000000256c0                                                                                                     -      -            
+            |
+            ---0x7ea58cc486c0
+               0x7ea58cc45778
+               0x7ea58c49cb83
+               0x7ea58c529ecb
+
+     0.32%  libgomp.so.1.0.0     [.] GOMP_critical_end                                                                                                      -      -            
+            |
+            ---GOMP_critical_end
+               |          
+               |--0.24%--GenerateProblem_ref(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*) [clone ._omp_fn.1]
+               |          |          
+               |          |--0.13%--GOMP_parallel
+               |          |          GenerateProblem_ref(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*)
+               |          |          |          
+               |          |          |--0.11%--main
+               |          |          |          0x7ea58c42a1c9
+               |          |          |          __libc_start_main
+               |          |          |          _start
+               |          |          |          
+               |          |           --0.03%--GenerateCoarseProblem(SparseMatrix_STRUCT const&)
+               |          |                     main
+               |          |                     0x7ea58c42a1c9
+               |          |                     __libc_start_main
+               |          |                     _start
+               |          |          
+               |           --0.11%--0x7ea58cc4579e
+               |                     0x7ea58c49cb83
+               |                     0x7ea58c529ecb
+               |          
+                --0.08%--CheckProblem(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*) [clone ._omp_fn.0]
+                          |          
+                          |--0.05%--0x7ea58cc4579e
+                          |          0x7ea58c49cb83
+                          |          0x7ea58c529ecb
+                          |          
+                           --0.03%--GOMP_parallel
+                                     CheckProblem(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*)
+                                     main
+                                     0x7ea58c42a1c9
+                                     __libc_start_main
+                                     _start
+
+     0.29%  libgomp.so.1.0.0     [.] 0x0000000000024f42                                                                                                     -      -            
+            |
+            ---0x7ea58cc47f42
+               |          
+               |--0.21%--GenerateProblem_ref(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*) [clone ._omp_fn.1]
+               |          |          
+               |          |--0.18%--0x7ea58cc4579e
+               |          |          0x7ea58c49cb83
+               |          |          0x7ea58c529ecb
+               |          |          
+               |           --0.03%--GOMP_parallel
+               |                     GenerateProblem_ref(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*)
+               |                     main
+               |                     0x7ea58c42a1c9
+               |                     __libc_start_main
+               |                     _start
+               |          
+                --0.08%--CheckProblem(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*) [clone ._omp_fn.0]
+                          |          
+                          |--0.05%--0x7ea58cc4579e
+                          |          0x7ea58c49cb83
+                          |          0x7ea58c529ecb
+                          |          
+                           --0.03%--GOMP_parallel
+                                     CheckProblem(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*)
+                                     main
+                                     0x7ea58c42a1c9
+                                     __libc_start_main
+                                     _start
+
+     0.26%  xhpcg                [.] ComputeDotProduct_ref(int, Vector_STRUCT const&, Vector_STRUCT const&, double&, double&) [clone ._omp_fn.0]            -      -            
+            |
+            ---ComputeDotProduct_ref(int, Vector_STRUCT const&, Vector_STRUCT const&, double&, double&) [clone ._omp_fn.0]
+               |          
+               |--0.18%--0x7ea58cc4579e
+               |          0x7ea58c49cb83
+               |          0x7ea58c529ecb
+               |          
+                --0.08%--GOMP_parallel
+                          ComputeDotProduct_ref(int, Vector_STRUCT const&, Vector_STRUCT const&, double&, double&)
+                          CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          main
+                          0x7ea58c42a1c9
+                          __libc_start_main
+                          _start
+
+     0.24%  libgomp.so.1.0.0     [.] GOMP_critical_start                                                                                                    -      -            
+            |
+            ---GOMP_critical_start
+               |          
+               |--0.13%--CheckProblem(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*) [clone ._omp_fn.0]
+               |          |          
+               |          |--0.11%--0x7ea58cc4579e
+               |          |          0x7ea58c49cb83
+               |          |          0x7ea58c529ecb
+               |          |          
+               |           --0.03%--GOMP_parallel
+               |                     CheckProblem(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*)
+               |                     main
+               |                     0x7ea58c42a1c9
+               |                     __libc_start_main
+               |                     _start
+               |          
+                --0.11%--GenerateProblem_ref(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*) [clone ._omp_fn.1]
+                          |          
+                          |--0.08%--0x7ea58cc4579e
+                          |          0x7ea58c49cb83
+                          |          0x7ea58c529ecb
+                          |          
+                           --0.03%--GOMP_parallel
+                                     GenerateProblem_ref(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*)
+                                     main
+                                     0x7ea58c42a1c9
+                                     __libc_start_main
+                                     _start
+
+     0.16%  libc.so.6            [.] 0x000000000018984a                                                                                                     -      -            
+            |
+            ---0x7ea58c58984a
+               ComputeMG_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)
+               CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+               main
+               0x7ea58c42a1c9
+               __libc_start_main
+               _start
+
+     0.16%  xhpcg                [.] ComputeRestriction_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&) [clone ._omp_fn.0]                            -      -            
+            |
+            ---ComputeRestriction_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&) [clone ._omp_fn.0]
+               |          
+               |--0.08%--0x7ea58cc4579e
+               |          0x7ea58c49cb83
+               |          0x7ea58c529ecb
+               |          
+                --0.08%--GOMP_parallel
+                          ComputeRestriction_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&)
+                          ComputeMG_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)
+                          |          
+                          |--0.03%--ComputeMG_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)
+                          |          ComputeMG_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)
+                          |          CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |          main
+                          |          0x7ea58c42a1c9
+                          |          __libc_start_main
+                          |          _start
+                          |          
+                          |--0.03%--CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          |          main
+                          |          0x7ea58c42a1c9
+                          |          __libc_start_main
+                          |          _start
+                          |          
+                           --0.03%--main
+                                     0x7ea58c42a1c9
+                                     __libc_start_main
+                                     _start
+
+     0.11%  libgomp.so.1.0.0     [.] 0x00000000000258af                                                                                                     -      -            
+            |
+            ---0x7ea58cc488af
+               |          
+               |--0.08%--0x7ea58cc457ab
+               |          0x7ea58c49cb83
+               |          0x7ea58c529ecb
+               |          
+                --0.03%--0x7ea58cc471d0
+                          ComputeSPMV_ref(SparseMatrix_STRUCT const&, Vector_STRUCT&, Vector_STRUCT&)
+                          ComputeMG_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)
+                          CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          main
+                          0x7ea58c42a1c9
+                          __libc_start_main
+                          _start
+
+     0.08%  libc.so.6            [.] malloc                                                                                                                 -      -            
+            |
+            ---malloc
+               operator new(unsigned long)
+               |          
+               |--0.05%--GenerateProblem_ref(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*)
+               |          main
+               |          0x7ea58c42a1c9
+               |          __libc_start_main
+               |          _start
+               |          
+                --0.03%--GenerateProblem_ref(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*) [clone ._omp_fn.1]
+                          GOMP_parallel
+                          GenerateProblem_ref(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*)
+                          main
+                          0x7ea58c42a1c9
+                          __libc_start_main
+                          _start
+
+     0.08%  libgomp.so.1.0.0     [.] 0x00000000000258a6                                                                                                     -      -            
+            |
+            ---0x7ea58cc488a6
+               |          
+               |--0.05%--0x7ea58cc457ab
+               |          0x7ea58c49cb83
+               |          0x7ea58c529ecb
+               |          
+                --0.03%--0x7ea58cc471d0
+                          ComputeSPMV_ref(SparseMatrix_STRUCT const&, Vector_STRUCT&, Vector_STRUCT&)
+                          CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          main
+                          0x7ea58c42a1c9
+                          __libc_start_main
+                          _start
+
+     0.08%  xhpcg                [.] ComputeProlongation_ref(SparseMatrix_STRUCT const&, Vector_STRUCT&) [clone ._omp_fn.0]                                 -      -            
+            |
+            ---ComputeProlongation_ref(SparseMatrix_STRUCT const&, Vector_STRUCT&) [clone ._omp_fn.0]
+               |          
+               |--0.05%--0x7ea58cc4579e
+               |          0x7ea58c49cb83
+               |          0x7ea58c529ecb
+               |          
+                --0.03%--GOMP_parallel
+                          ComputeProlongation_ref(SparseMatrix_STRUCT const&, Vector_STRUCT&)
+                          ComputeMG_ref(SparseMatrix_STRUCT const&, Vector_STRUCT const&, Vector_STRUCT&)
+                          CG(SparseMatrix_STRUCT const&, CGData_STRUCT&, Vector_STRUCT const&, Vector_STRUCT&, int, double, int&, double&, double&, double*, bool)
+                          main
+                          0x7ea58c42a1c9
+                          __libc_start_main
+                          _start
+
+     0.08%  xhpcg                [.] GenerateProblem_ref(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*) [clone ._omp_fn.1]           -      -            
+            |
+            ---GenerateProblem_ref(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*) [clone ._omp_fn.1]
+               0x7ea58cc4579e
+               0x7ea58c49cb83
+               0x7ea58c529ecb
+
+     0.05%  libc.so.6            [.] 0x00000000000a9cbd                                                                                                     -      -            
+            |
+            ---0x7ea58c4a9cbd
+               0x7ea58c4aae84
+               0x7ea58c4ab519
+               cfree
+               DeleteMatrix(SparseMatrix_STRUCT&)
+               main
+               0x7ea58c42a1c9
+               __libc_start_main
+               _start
+
+     0.05%  libc.so.6            [.] 0x00000000000ab51e                                                                                                     -      -            
+            |
+            ---0x7ea58c4ab51e
+               cfree
+               DeleteMatrix(SparseMatrix_STRUCT&)
+               main
+               0x7ea58c42a1c9
+               __libc_start_main
+               _start
+
+     0.05%  libgomp.so.1.0.0     [.] 0x00000000000256c9                                                                                                     -      -            
+            |
+            ---0x7ea58cc486c9
+               0x7ea58cc45778
+               0x7ea58c49cb83
+               0x7ea58c529ecb
+
+     0.05%  xhpcg                [.] CheckProblem(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*) [clone ._omp_fn.0]                  -      -            
+            |
+            ---CheckProblem(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*) [clone ._omp_fn.0]
+               |          
+               |--0.03%--0x7ea58cc4579e
+               |          0x7ea58c49cb83
+               |          0x7ea58c529ecb
+               |          
+                --0.03%--GOMP_parallel
+                          CheckProblem(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*)
+                          main
+                          0x7ea58c42a1c9
+                          __libc_start_main
+                          _start
+
+     0.03%  libc.so.6            [.] random_r                                                                                                               -      -            
+            |
+            ---random_r
+               random
+               rand
+               main
+               0x7ea58c42a1c9
+               __libc_start_main
+               _start
+
+     0.03%  libc.so.6            [.] 0x00000000000aac23                                                                                                     -      -            
+            |
+            ---0x7ea58c4aac23
+               0x7ea58c4ab519
+               cfree
+               DeleteMatrix(SparseMatrix_STRUCT&)
+               main
+               0x7ea58c42a1c9
+               __libc_start_main
+               _start
+
+     0.03%  libc.so.6            [.] 0x00000000000ac5fa                                                                                                     -      -            
+            |
+            ---0x7ea58c4ac5fa
+               malloc
+               operator new(unsigned long)
+               GenerateProblem_ref(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*)
+               main
+               0x7ea58c42a1c9
+               __libc_start_main
+               _start
+
+     0.03%  libc.so.6            [.] 0x00000000000ac5fe                                                                                                     -      -            
+            |
+            ---0x7ea58c4ac5fe
+               malloc
+               operator new(unsigned long)
+               GenerateProblem_ref(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*)
+               main
+               0x7ea58c42a1c9
+               __libc_start_main
+               _start
+
+     0.03%  libgomp.so.1.0.0     [.] 0x000000000002277d                                                                                                     -      -            
+            |
+            ---0x7ea58cc4577d
+               0x7ea58c49cb83
+               0x7ea58c529ecb
+
+     0.03%  libgomp.so.1.0.0     [.] 0x00000000000227a7                                                                                                     -      -            
+            |
+            ---0x7ea58cc457a7
+               0x7ea58c49cb83
+               0x7ea58c529ecb
+
+     0.03%  libgomp.so.1.0.0     [.] 0x0000000000024f52                                                                                                     -      -            
+            |
+            ---0x7ea58cc47f52
+               GenerateProblem_ref(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*) [clone ._omp_fn.1]
+               0x7ea58cc4579e
+               0x7ea58c49cb83
+               0x7ea58c529ecb
+
+     0.03%  libstdc++.so.6.0.33  [.] malloc@plt                                                                                                             -      -            
+            |
+            ---malloc@plt
+               operator new(unsigned long)
+               GenerateProblem_ref(SparseMatrix_STRUCT&, Vector_STRUCT*, Vector_STRUCT*, Vector_STRUCT*)
+               main
+               0x7ea58c42a1c9
+               __libc_start_main
+               _start
+
+     0.03%  xhpcg                [.] TestCG(SparseMatrix_STRUCT&, CGData_STRUCT&, Vector_STRUCT&, Vector_STRUCT&, TestCGData_STRUCT&)                       -      -            
+            |
+            ---TestCG(SparseMatrix_STRUCT&, CGData_STRUCT&, Vector_STRUCT&, Vector_STRUCT&, TestCGData_STRUCT&)
+               main
+               0x7ea58c42a1c9
+               __libc_start_main
+               _start
+
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#
+[exit 0]

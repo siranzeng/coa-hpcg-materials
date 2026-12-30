@@ -1,0 +1,185 @@
+
+$ uname -a
+Linux localhost 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+[exit 0]
+
+$ cat /proc/sys/kernel/perf_event_paranoid
+2
+[exit 0]
+
+$ ls -1 /sys/bus/event_source/devices
+breakpoint
+kprobe
+msr
+power
+software
+tracepoint
+uprobe
+[exit 0]
+
+$ ls -d /sys/devices/system/cpu/cpufreq
+/sys/devices/system/cpu/cpufreq
+[exit 0]
+
+$ sh -c 'grep -w -m1 arch_perfmon /proc/cpuinfo'
+[exit 1]
+
+$ sh -c 'dmesg 2>&1 | grep -Ei '"'"'PMU|Performance Events|not permitted'"'"''
+[    0.135762] Performance Events: unsupported p6 CPU model 170 no PMU driver, software events only.
+[    0.248984] RAPL PMU: API unit is 2^-32 Joules, 0 fixed counters, 10737418240 ms ovfl timer
+[exit 0]
+
+$ perf --version
+WARNING: perf not found for kernel 6.6.87.2-microsoft
+
+  You may need to install the following packages for this specific kernel:
+    linux-tools-6.6.87.2-microsoft-standard-WSL2
+    linux-cloud-tools-6.6.87.2-microsoft-standard-WSL2
+
+  You may also want to install one of the following packages to keep up to date:
+    linux-tools-standard-WSL2
+    linux-cloud-tools-standard-WSL2
+[exit 2]
+
+$ perf stat -e cycles,instructions,task-clock -- true
+WARNING: perf not found for kernel 6.6.87.2-microsoft
+
+  You may need to install the following packages for this specific kernel:
+    linux-tools-6.6.87.2-microsoft-standard-WSL2
+    linux-cloud-tools-6.6.87.2-microsoft-standard-WSL2
+
+  You may also want to install one of the following packages to keep up to date:
+    linux-tools-standard-WSL2
+    linux-cloud-tools-standard-WSL2
+[exit 2]
+
+$ sh -c 'find /usr/lib/linux-tools /usr/libexec -name perf 2>/dev/null | sort'
+/usr/lib/linux-tools/6.8.0-149-generic/perf
+[exit 0]
+
+$ apt-cache policy linux-tools-generic linux-tools-6.8.0-90-generic linux-tools-common
+linux-tools-generic:
+  Installed: 6.8.0-149.149
+  Candidate: 6.8.0-163.163
+  Version table:
+     6.8.0-163.163 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+     6.8.0-155.155 500
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+ *** 6.8.0-149.149 100
+        100 /var/lib/dpkg/status
+     6.8.0-31.31 500
+        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages
+linux-tools-common:
+  Installed: 6.8.0-149.149
+  Candidate: 6.8.0-163.163
+  Version table:
+     6.8.0-163.163 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+     6.8.0-155.155 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-151.151 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+ *** 6.8.0-149.149 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+        100 /var/lib/dpkg/status
+     6.8.0-147.147 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-146.146 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-142.142 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-139.139 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-138.138 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-137.137 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-136.136 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-134.134 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-124.124 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-117.117 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-111.111 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-110.110 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-107.107 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-106.106 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-101.101 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-100.100 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-71.71 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-53.55 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+     6.8.0-41.41 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     6.8.0-31.31 500
+        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages
+[exit 0]
+
+$ sh -c 'apt-cache search '"'"'^linux-tools-[0-9].*-generic$'"'"' | tail -n 14'
+linux-tools-6.8.0-41-generic - Linux kernel version specific tools for version 6.8.0-41
+linux-tools-6.8.0-53-generic - Linux kernel version specific tools for version 6.8.0-53
+linux-tools-6.8.0-71-generic - Linux kernel version specific tools for version 6.8.0-71
+linux-tools-7.0.0-14-generic - Linux kernel version specific tools for version 7.0.0-14
+linux-tools-7.0.0-28-generic - Linux kernel version specific tools for version 7.0.0-28
+linux-tools-7.0.0-29-generic - Linux kernel version specific tools for version 7.0.0-29
+linux-tools-7.0.0-30-generic - Linux kernel version specific tools for version 7.0.0-30
+linux-tools-7.0.0-31-generic - Linux kernel version specific tools for version 7.0.0-31
+linux-tools-7.0.0-34-generic - Linux kernel version specific tools for version 7.0.0-34
+linux-tools-7.0.0-38-generic - Linux kernel version specific tools for version 7.0.0-38
+linux-tools-7.0.0-42-generic - Linux kernel version specific tools for version 7.0.0-42
+linux-tools-7.0.0-43-generic - Linux kernel version specific tools for version 7.0.0-43
+linux-tools-7.0.0-44-generic - Linux kernel version specific tools for version 7.0.0-44
+linux-tools-7.0.0-56-generic - Linux kernel version specific tools for version 7.0.0-56
+[exit 0]
+
+$ sh -c 'command -v gdb; command -v gprof; command -v time; command -v dpkg-deb; command -v strace'
+/usr/bin/gprof
+/usr/bin/time
+/usr/bin/dpkg-deb
+/usr/bin/strace
+[exit 0]
+
+$ sh -c 'readelf -S "$1" | grep -E '"'"'debug_|eh_frame|symtab'"'"'' sh '/home/zengsitian/COA/期末项目/build/hpcg-reference-t64j6ntg/build/bin/xhpcg'
+  [19] .eh_frame_hdr     PROGBITS         0000000000020de0  00020de0
+  [20] .eh_frame         PROGBITS         0000000000021208  00021208
+  [30] .debug_aranges    PROGBITS         0000000000000000  0002504d
+  [31] .debug_info       PROGBITS         0000000000000000  0002507d
+  [32] .debug_abbrev     PROGBITS         0000000000000000  000250e2
+  [33] .debug_line       PROGBITS         0000000000000000  0002512e
+  [34] .debug_str        PROGBITS         0000000000000000  00025198
+  [35] .debug_line_str   PROGBITS         0000000000000000  000252b8
+  [36] .debug_loclists   PROGBITS         0000000000000000  00025347
+  [37] .debug_rnglists   PROGBITS         0000000000000000  0002537c
+  [38] .symtab           SYMTAB           0000000000000000  00025398
+[exit 0]

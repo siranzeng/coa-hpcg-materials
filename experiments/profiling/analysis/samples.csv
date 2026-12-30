@@ -1,0 +1,6 @@
+run,samples,omp_spin_self_pct,symgs_self_pct,spmv_worker_self_pct
+sample-01,3836,55.03,18.8,14.55
+sample-02,3807,54.77,18.41,14.74
+sample-03,3790,55.41,18.55,14.25
+sample-04,3835,53.85,18.59,14.99
+sample-05,3889,54.74,19.16,14.22

@@ -1,0 +1,2 @@
+$ /usr/bin/gcc -O3 -ffast-math -ftree-vectorize -fopenmp -DSTREAM_ARRAY_SIZE=16000000 -DNTIMES=10 '/home/zengsitian/COA/期末项目/build/profiling-stream/stream.c' -o '/home/zengsitian/COA/期末项目/build/profiling-stream/stream'
+[exit 0]

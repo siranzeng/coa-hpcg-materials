@@ -1,0 +1,290 @@
+
+$ /usr/lib/linux-tools/6.8.0-149-generic/perf --version
+perf version 6.8.12
+[exit 0]
+
+$ sh -c 'find /sys/devices/system/cpu/cpufreq -maxdepth 1 -name '"'"'policy*'"'"''
+[exit 0]
+
+$ sh -c 'ls /sys/bus/event_source/devices/power/events /sys/bus/event_source/devices/msr/events'
+/sys/bus/event_source/devices/msr/events:
+pperf
+smi
+tsc
+
+/sys/bus/event_source/devices/power/events:
+[exit 0]
+
+$ dpkg-query -W linux-tools-6.8.0-149-generic
+linux-tools-6.8.0-149-generic	6.8.0-149.149
+[exit 0]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e cycles:u -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+
+ Performance counter stats for 'python3 -c import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)':
+
+   <not supported>      cycles:u                                                              
+
+       0.090213572 seconds time elapsed
+
+       0.075587000 seconds user
+       0.003978000 seconds sys
+
+
+[exit 0]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e instructions:u -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+
+ Performance counter stats for 'python3 -c import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)':
+
+   <not supported>      instructions:u                                                        
+
+       0.088538275 seconds time elapsed
+
+       0.073304000 seconds user
+       0.003858000 seconds sys
+
+
+[exit 0]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e ref-cycles:u -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+
+ Performance counter stats for 'python3 -c import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)':
+
+   <not supported>      ref-cycles:u                                                          
+
+       0.116347279 seconds time elapsed
+
+       0.096593000 seconds user
+       0.008049000 seconds sys
+
+
+[exit 0]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e branches:u -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+
+ Performance counter stats for 'python3 -c import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)':
+
+   <not supported>      branches:u                                                            
+
+       0.098167030 seconds time elapsed
+
+       0.082536000 seconds user
+       0.004126000 seconds sys
+
+
+[exit 0]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e branch-misses:u -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+
+ Performance counter stats for 'python3 -c import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)':
+
+   <not supported>      branch-misses:u                                                       
+
+       0.093942889 seconds time elapsed
+
+       0.074213000 seconds user
+       0.008245000 seconds sys
+
+
+[exit 0]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e cache-references:u -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+
+ Performance counter stats for 'python3 -c import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)':
+
+   <not supported>      cache-references:u                                                    
+
+       0.095812097 seconds time elapsed
+
+       0.076512000 seconds user
+       0.008053000 seconds sys
+
+
+[exit 0]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e cache-misses:u -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+
+ Performance counter stats for 'python3 -c import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)':
+
+   <not supported>      cache-misses:u                                                        
+
+       0.095755996 seconds time elapsed
+
+       0.080106000 seconds user
+       0.004005000 seconds sys
+
+
+[exit 0]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e L1-dcache-load-misses:u -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+
+ Performance counter stats for 'python3 -c import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)':
+
+   <not supported>      L1-dcache-load-misses                                                 
+
+       0.099836199 seconds time elapsed
+
+       0.088237000 seconds user
+       0.000000000 seconds sys
+
+
+[exit 0]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e LLC-load-misses:u -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+
+ Performance counter stats for 'python3 -c import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)':
+
+   <not supported>      LLC-load-misses                                                       
+
+       0.093029112 seconds time elapsed
+
+       0.081492000 seconds user
+       0.000000000 seconds sys
+
+
+[exit 0]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e dTLB-load-misses:u -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+
+ Performance counter stats for 'python3 -c import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)':
+
+   <not supported>      dTLB-load-misses                                                      
+
+       0.103205416 seconds time elapsed
+
+       0.087842000 seconds user
+       0.003992000 seconds sys
+
+
+[exit 0]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e cpu-clock:u -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+
+ Performance counter stats for 'python3 -c import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)':
+
+            103.84 msec cpu-clock:u                      #    0.893 CPUs utilized             
+
+       0.116228280 seconds time elapsed
+
+       0.096646000 seconds user
+       0.008053000 seconds sys
+
+
+[exit 0]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e task-clock:u -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+
+ Performance counter stats for 'python3 -c import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)':
+
+             79.09 msec task-clock:u                     #    0.871 CPUs utilized             
+
+       0.090844552 seconds time elapsed
+
+       0.075593000 seconds user
+       0.003978000 seconds sys
+
+
+[exit 0]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e context-switches -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+
+ Performance counter stats for 'python3 -c import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)':
+
+                 0      context-switches:u                                                    
+
+       0.104219530 seconds time elapsed
+
+       0.089000000 seconds user
+       0.004045000 seconds sys
+
+
+[exit 0]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e cpu-migrations -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+
+ Performance counter stats for 'python3 -c import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)':
+
+                 0      cpu-migrations:u                                                      
+
+       0.101419883 seconds time elapsed
+
+       0.086139000 seconds user
+       0.003915000 seconds sys
+
+
+[exit 0]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e page-faults -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+
+ Performance counter stats for 'python3 -c import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)':
+
+              1054      page-faults:u                                                         
+
+       0.090794725 seconds time elapsed
+
+       0.075492000 seconds user
+       0.003973000 seconds sys
+
+
+[exit 0]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e minor-faults -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+
+ Performance counter stats for 'python3 -c import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)':
+
+              1055      minor-faults:u                                                        
+
+       0.104127340 seconds time elapsed
+
+       0.081427000 seconds user
+       0.011632000 seconds sys
+
+
+[exit 0]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e major-faults -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+
+ Performance counter stats for 'python3 -c import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)':
+
+                 0      major-faults:u                                                        
+
+       0.091659732 seconds time elapsed
+
+       0.080447000 seconds user
+       0.000000000 seconds sys
+
+
+[exit 0]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e power/energy-pkg/ -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+event syntax error: 'power/energy-pkg/'
+                           \___ Bad event or PMU
+
+Unable to find PMU or event on a PMU of 'power'
+
+Initial error:
+event syntax error: 'power/energy-pkg/'
+                           \___ unknown term 'energy-pkg' for pmu 'power'
+
+valid terms: event,config,config1,config2,config3,name,period,percore,metric-id
+Run 'perf list' for a list of valid events
+
+ Usage: perf stat [<options>] [<command>]
+
+    -e, --event <event>   event selector. use 'perf list' to list available events
+[exit 129]
+
+$ taskset -c 0,2,4,6 /usr/lib/linux-tools/6.8.0-149-generic/perf stat --no-big-num -e msr/tsc/ -- python3 -c 'import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)'
+
+ Performance counter stats for 'python3 -c import time; sum(i * i for i in range(2_000_000)); time.sleep(0.01)':
+
+   <not supported>      msr/tsc/u                                                             
+
+       0.097955147 seconds time elapsed
+
+       0.079003000 seconds user
+       0.007900000 seconds sys
+
+
+[exit 0]

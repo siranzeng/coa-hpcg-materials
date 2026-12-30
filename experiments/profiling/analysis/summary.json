@@ -1,0 +1,171 @@
+{
+  "stat": {
+    "cg_total_s": {
+      "median": 5.11024,
+      "min": 5.03519,
+      "max": 6.89218
+    },
+    "spmv_pct": {
+      "median": 8.692684531431727,
+      "min": 8.576558183504496,
+      "max": 8.840817652399886
+    },
+    "mg_pct": {
+      "median": 89.5073837305468,
+      "min": 89.14117493030206,
+      "max": 89.80991779853392
+    },
+    "ddot_pct": {
+      "median": 0.8472344161545216,
+      "min": 0.7772020519583174,
+      "max": 0.9335594833564997
+    },
+    "waxpby_pct": {
+      "median": 0.8776721764703579,
+      "min": 0.8257980334406447,
+      "max": 1.177225328466029
+    },
+    "spmv_calls": {
+      "median": 153,
+      "min": 153,
+      "max": 204
+    },
+    "spmv_ms_per_call": {
+      "median": 2.930186274509804,
+      "min": 2.8225228758169933,
+      "max": 2.99456862745098
+    },
+    "spmv_gflops": {
+      "median": 4.68162,
+      "min": 4.58096,
+      "max": 4.86019
+    },
+    "hpcg_gflops": {
+      "median": 2.75437,
+      "min": 2.71454,
+      "max": 2.79254
+    },
+    "task_cpu_s": {
+      "median": 38.218379999999996,
+      "min": 37.73849,
+      "max": 44.957809999999995
+    },
+    "cpus_utilized": {
+      "median": 3.996,
+      "min": 3.964,
+      "max": 4.02
+    },
+    "page_faults": {
+      "median": 57493,
+      "min": 57490,
+      "max": 57505
+    },
+    "major_faults": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "context_switches_user": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "migrations_user": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    }
+  },
+  "samples": {
+    "samples": {
+      "median": 3835,
+      "min": 3790,
+      "max": 3889
+    },
+    "omp_spin_self_pct": {
+      "median": 54.77,
+      "min": 53.85,
+      "max": 55.41
+    },
+    "symgs_self_pct": {
+      "median": 18.59,
+      "min": 18.41,
+      "max": 19.16
+    },
+    "spmv_worker_self_pct": {
+      "median": 14.55,
+      "min": 14.22,
+      "max": 14.99
+    }
+  },
+  "stream": {
+    "triad_best_gb_s": {
+      "median": 57.668099999999995,
+      "min": 50.0984,
+      "max": 64.5381
+    },
+    "triad_avg_s": {
+      "median": 0.007681,
+      "min": 0.007547,
+      "max": 0.012865
+    },
+    "triad_min_s": {
+      "median": 0.006659,
+      "min": 0.00595,
+      "max": 0.007665
+    },
+    "triad_max_s": {
+      "median": 0.009365,
+      "min": 0.008617,
+      "max": 0.017813
+    }
+  },
+  "sampling_timing": {
+    "cg_total_s": {
+      "median": 5.26867,
+      "min": 5.15332,
+      "max": 5.37527
+    },
+    "spmv_pct": {
+      "median": 8.796156889254194,
+      "min": 8.675154922450405,
+      "max": 8.983538540086967
+    },
+    "mg_pct": {
+      "median": 89.44757683532927,
+      "min": 89.27362641495242,
+      "max": 89.63121852483688
+    },
+    "ddot_pct": {
+      "median": 0.8826348839194926,
+      "min": 0.8354651173825652,
+      "max": 0.9371065398067014
+    },
+    "waxpby_pct": {
+      "median": 0.8565017168403991,
+      "min": 0.8190881574320917,
+      "max": 0.8790436613891918
+    },
+    "spmv_calls": {
+      "median": 153,
+      "min": 153,
+      "max": 153
+    },
+    "spmv_ms_per_call": {
+      "median": 3.047797385620915,
+      "min": 2.959888888888889,
+      "max": 3.0935490196078432
+    },
+    "spmv_gflops": {
+      "median": 4.50095,
+      "min": 4.43439,
+      "max": 4.63463
+    },
+    "hpcg_gflops": {
+      "median": 2.6711,
+      "min": 2.62248,
+      "max": 2.73268
+    }
+  },
+  "top_spmv_only_max_speedup_median": 1.095202498144019
+}

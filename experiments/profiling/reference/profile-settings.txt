@@ -1,0 +1,11 @@
+profile_start=2026-12-30T13:57:20+08:00
+perf_binary=/usr/lib/linux-tools/6.8.0-149-generic/perf
+perf_version=perf version 6.8.12
+executable_sha256=17a4ac0ffb01eb1ae8e034ae3bb0b3ea573e4cc9504a062858d0cf126cc70251
+stat_events=task-clock:u,cpu-clock:u,context-switches:u,cpu-migrations:u,page-faults:u,minor-faults:u,major-faults:u
+stat_runs=5
+sample_event=cpu-clock:u
+sample_frequency_hz=99
+call_graph=dwarf,4096
+sample_runs=5
+benchmark='/home/zengsitian/COA/期末项目/build/hpcg-reference-t64j6ntg/build/bin/xhpcg' --nx=64 --ny=64 --nz=64 --rt=5
