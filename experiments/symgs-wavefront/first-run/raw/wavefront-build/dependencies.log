@@ -1,0 +1,9 @@
+$ ldd '/home/zengsitian/COA/期末项目/build/hpcg-build-b37ipkre/build/bin/xhpcg'
+	linux-vdso.so.1 (0x00007ffdb0f86000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000070aaaea00000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x000070aaaedc9000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000070aaaed9b000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000070aaae600000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000070aaaecb2000)
+	/lib64/ld-linux-x86-64.so.2 (0x000070aaaee53000)
+[exit 0]

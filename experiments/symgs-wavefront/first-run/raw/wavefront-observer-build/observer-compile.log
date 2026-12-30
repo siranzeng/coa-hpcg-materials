@@ -1,0 +1,2 @@
+$ /usr/bin/g++ -DHPCG_NO_MPI -I./src -I./src/GCC_OMP -O3 -ffast-math -ftree-vectorize -ftree-vectorizer-verbose=0 -fopenmp -I '/home/zengsitian/COA/期末项目/build/hpcg-build-b37ipkre/source/src' -c '/home/zengsitian/COA/期末项目/materials/experiments/symgs-wavefront/wavefront_observer.cpp' -o '/home/zengsitian/COA/期末项目/build/symgs-wavefront-observer-qgehflsi/wavefront/observer.o'
+[exit 0]
