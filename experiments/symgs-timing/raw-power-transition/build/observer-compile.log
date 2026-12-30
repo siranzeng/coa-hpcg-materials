@@ -1,0 +1,2 @@
+$ /usr/bin/g++ -DHPCG_NO_MPI -I./src -I./src/GCC_OMP -O3 -ffast-math -ftree-vectorize -ftree-vectorizer-verbose=0 -fopenmp -I '/home/zengsitian/COA/期末项目/build/hpcg-build-qtjmtwb4/source/src' -c '/home/zengsitian/COA/期末项目/materials/experiments/symgs-timing/symgs_observer.cpp' -o '/home/zengsitian/COA/期末项目/build/symgs-observer-plzbvy86/symgs_observer.o'
+[exit 0]

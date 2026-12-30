@@ -1,0 +1,11 @@
+start=2026-12-30T14:31:46+08:00
+csr_revision=ed3fd01206a35e68e4eb722d9c62a6f5659acaa9
+csr_sha256=b283bb85af89833791bb1ae77c72cd445942312e82ef6b44997b2b43926de188
+observer_sha256=5baebff51c8899e0b112b9ae77188ee71bbc672fe91fe7ace0936bd2bd92bac1
+grid=64x64x64
+vcpu_list=0,2,4,6
+OMP_WAIT_POLICY=ACTIVE
+target_seconds=5
+pairs=6
+warmups_per_variant=1
+clock=mytimer (omp_get_wtime)
