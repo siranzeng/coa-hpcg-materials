@@ -1,0 +1,109 @@
+{
+  "reference": {
+    "spmv_ms_per_call": {
+      "median": 2.9347287581699346,
+      "min": 2.7483071895424835,
+      "max": 3.0088169934640523
+    },
+    "spmv_gflops": {
+      "median": 4.6745149999999995,
+      "min": 4.55927,
+      "max": 4.99144
+    },
+    "cg_total_s": {
+      "median": 5.28653,
+      "min": 5.0425,
+      "max": 5.49844
+    },
+    "cg_s_per_50_iterations": {
+      "median": 1.7621766666666667,
+      "min": 1.6808333333333336,
+      "max": 1.8328133333333334
+    },
+    "hpcg_gflops": {
+      "median": 2.666315,
+      "min": 2.56517,
+      "max": 2.79478
+    },
+    "layout_ms": {
+      "median": 0.00020899999999999998,
+      "min": 0.00018199999999999998,
+      "max": 0.000278
+    },
+    "extra_layout_bytes": {
+      "median": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    "cg_sets": {
+      "median": 3.0,
+      "min": 3,
+      "max": 3
+    }
+  },
+  "csr": {
+    "spmv_ms_per_call": {
+      "median": 2.5548627450980392,
+      "min": 2.514372549019608,
+      "max": 2.6198300653594773
+    },
+    "spmv_gflops": {
+      "median": 5.36938,
+      "min": 5.23621,
+      "max": 5.45583
+    },
+    "cg_total_s": {
+      "median": 5.260445000000001,
+      "min": 5.00771,
+      "max": 6.66101
+    },
+    "cg_s_per_50_iterations": {
+      "median": 1.7403783333333336,
+      "min": 1.6652525,
+      "max": 1.7730633333333332
+    },
+    "hpcg_gflops": {
+      "median": 2.688625,
+      "min": 2.64433,
+      "max": 2.81053
+    },
+    "layout_ms": {
+      "median": 65.8741,
+      "min": 56.0611,
+      "max": 81.869
+    },
+    "extra_layout_bytes": {
+      "median": 83356600.0,
+      "min": 83356600,
+      "max": 83356600
+    },
+    "cg_sets": {
+      "median": 3.0,
+      "min": 3,
+      "max": 4
+    }
+  },
+  "comparison": {
+    "reference_compiler_flags": [
+      "-DHPCG_NO_MPI",
+      "-I./src",
+      "-I./src/GCC_OMP",
+      "-O3",
+      "-ffast-math",
+      "-ftree-vectorize",
+      "-ftree-vectorizer-verbose=0",
+      "-fopenmp",
+      "-I<source>/src"
+    ],
+    "spmv_speedup_median_ratio": 1.148683530573506,
+    "spmv_speedup_pair_distribution": {
+      "median": 1.1453962481842046,
+      "min": 1.0827336971705415,
+      "max": 1.1737202332212977
+    },
+    "csr_faster_spmv_pairs": 6,
+    "cg_normalized_speedup_median_ratio": 1.0125250544182443,
+    "csr_faster_normalized_cg_pairs": 4,
+    "spmv_break_even_calls_estimate": 174
+  }
+}

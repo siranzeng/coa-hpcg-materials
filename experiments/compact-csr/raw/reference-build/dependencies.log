@@ -1,0 +1,9 @@
+$ ldd '/home/zengsitian/COA/期末项目/build/hpcg-reference-t64j6ntg/build/bin/xhpcg'
+	linux-vdso.so.1 (0x00007fff7354f000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000079ddb5e00000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x000079ddb61a8000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000079ddb617a000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000079ddb5a00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000079ddb6091000)
+	/lib64/ld-linux-x86-64.so.2 (0x000079ddb622e000)
+[exit 0]
