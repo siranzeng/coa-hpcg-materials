@@ -1,0 +1,2 @@
+$ /usr/bin/g++ -DHPCG_NO_MPI -O3 -ffast-math -ftree-vectorize -ftree-vectorizer-verbose=0 -fopenmp -I '/home/zengsitian/COA/期末项目/build/hpcg-build-yws3mbwe/source/src' '/home/zengsitian/COA/期末项目/core/course/test_csr.cpp' '/home/zengsitian/COA/期末项目/build/hpcg-build-yws3mbwe/build/src/ComputeSPMV.o' '/home/zengsitian/COA/期末项目/build/hpcg-build-yws3mbwe/build/src/ComputeSPMV_ref.o' '/home/zengsitian/COA/期末项目/build/hpcg-build-yws3mbwe/build/src/OptimizeProblem.o' -o '/home/zengsitian/COA/期末项目/build/hpcg-build-yws3mbwe/build/bin/test_csr'
+[exit 0]

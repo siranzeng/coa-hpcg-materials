@@ -1,0 +1,9 @@
+$ ldd '/home/zengsitian/COA/期末项目/build/hpcg-build-t95gcycb/build/bin/xhpcg'
+	linux-vdso.so.1 (0x00007ffd313ea000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007b8a84000000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007b8a843f4000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007b8a843c6000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007b8a83c00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007b8a842dd000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007b8a8447a000)
+[exit 0]
