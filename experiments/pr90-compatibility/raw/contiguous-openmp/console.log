@@ -1,0 +1,2 @@
+taskset -c 0,2,4,6 '/home/zengsitian/COA/期末项目/build/pr90-compatibility-penxp5v3/contiguous-openmp/bin/xhpcg' --nx=32 --ny=32 --nz=32 --rt=0
+exit=0

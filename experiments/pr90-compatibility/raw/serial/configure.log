@@ -1,0 +1,2 @@
+sh '/home/zengsitian/COA/期末项目/build/pr90-compatibility-penxp5v3/source/configure' GCC_OMP
+exit=0

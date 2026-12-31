@@ -15,3 +15,4 @@
 - [正式报告源码与编译方法](report/README.md)
 - [答辩可编辑 PPT](slides/HPCG项目答辩.pptx)
 - [评分自检](report/评分自检.md)
+- [PR #90 额外构建配置验证](experiments/pr90-compatibility/README.md)
