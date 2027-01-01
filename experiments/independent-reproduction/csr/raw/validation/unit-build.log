@@ -1,0 +1,2 @@
+$ /usr/bin/g++ -DHPCG_NO_MPI -O3 -ffast-math -ftree-vectorize -ftree-vectorizer-verbose=0 -fopenmp -I /home/rising/COA/rerun/build/hpcg-build-ew7hak5n/source/src /home/rising/COA/rerun/core/course/test_csr.cpp /home/rising/COA/rerun/build/hpcg-build-ew7hak5n/build/src/ComputeSPMV.o /home/rising/COA/rerun/build/hpcg-build-ew7hak5n/build/src/ComputeSPMV_ref.o /home/rising/COA/rerun/build/hpcg-build-ew7hak5n/build/src/OptimizeProblem.o -o /home/rising/COA/rerun/build/hpcg-build-ew7hak5n/build/bin/test_csr
+[exit 0]
