@@ -1,0 +1,10 @@
+# CPU topology as seen from inside the WSL2 guest
+nproc=16
+online=0-15
+affinity_of_this_process=0-15
+model=13th Gen Intel(R) Core(TM) i7-13620H
+microcode=0xffffffff
+flags_hints=sse4_2 avx2 
+cpufreq_sysfs=ABSENT
+scaling_governor=UNAVAILABLE_IN_GUEST
+irqbalance=not_running

@@ -1,0 +1,5 @@
+captured_local=2027-01-01T21:13:06+0800
+hostname=LAPTOP-RVJHMSF2
+kernel=6.6.87.2-microsoft-standard-WSL2
+os=PRETTY_NAME=Ubuntu 24.04.5 LTS
+wsl_detected=yes (distro=Ubuntu-24.04)

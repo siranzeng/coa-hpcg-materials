@@ -1,0 +1,12 @@
+start=2027-01-01T21:14:52+08:00
+reference_revision=114602d458d1034faa52b71e4c15aba9b3a17698
+csr_revision=ed3fd01206a35e68e4eb722d9c62a6f5659acaa9
+reference_sha256=4298aa4d56f3f62007cd8223c985d0c3971ba9881341354dcc3dfec0c71ef97b
+csr_sha256=d84e465cd21a24a1452b7411640a1e02b0e68a6743613893f188c0f01f25989d
+preset=GCC_OMP
+vcpu_list=0,2,4,6
+grid=64x64x64
+target_seconds=5
+warmups_per_variant=1
+pairs=6
+OMP_WAIT_POLICY=ACTIVE

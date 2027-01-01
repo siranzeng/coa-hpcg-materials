@@ -1,0 +1,3 @@
+loadavg_after=0.59 1.26 0.71
+mem_available_after=7611617280 bytes
+uname_after=6.6.87.2-microsoft-standard-WSL2

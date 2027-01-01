@@ -1,0 +1,8 @@
+total=8216834048 bytes
+available=7613534208 bytes
+loadavg_before=0.38 0.13 0.04
+windows_logical_cpus=16
+windows_cpu=13th Gen Intel(R) Core(TM) i7-13620H
+battery_status=2 (2=AC plugged in)
+battery_percent=100
+power_scheme=电源方案 GUID: 52521609-efc9-4268-b9ba-67dea73f18b2 (野兽模式)
